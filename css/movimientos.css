@@ -1,0 +1,81 @@
+/* ============================================================
+   movimientos.css
+   Estilos específicos de la vista Gestión de Movimientos.
+   ============================================================ */
+
+.movimientos-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Selector de tipo de movimiento (radios estilizados) */
+.type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.type-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.type-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.type-option__box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.type-option__box svg {
+  width: 26px;
+  height: 26px;
+}
+
+.type-option__box strong {
+  font-size: 0.92rem;
+}
+
+.type-option__box span {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+}
+
+/* Entrada seleccionada */
+.type-option input[value="entrada"]:checked ~ .type-option__box {
+  border-color: var(--color-success);
+  background: var(--color-success-light);
+}
+.type-option input[value="entrada"] ~ .type-option__box svg {
+  color: var(--color-success);
+}
+
+/* Salida seleccionada */
+.type-option input[value="salida"]:checked ~ .type-option__box {
+  border-color: var(--color-danger);
+  background: var(--color-danger-light);
+}
+.type-option input[value="salida"] ~ .type-option__box svg {
+  color: var(--color-danger);
+}
+
+.type-option input:focus-visible ~ .type-option__box {
+  box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+/* Las clases .mov-type / .mov-qty son compartidas (dashboard + movimientos)
+   y se definen en styles.css para que estén disponibles en ambas vistas. */

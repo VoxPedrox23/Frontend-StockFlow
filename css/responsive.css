@@ -1,0 +1,120 @@
+/* ============================================================
+   responsive.css
+   Adaptaciones para escritorio, tablet y celular.
+   Mobile-first refinements / breakpoints.
+   ============================================================ */
+
+/* ---------- Tablet y pantallas medianas (<= 1024px) ---------- */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movimientos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Sidebar colapsable (<= 900px) ---------- */
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+}
+
+/* ---------- Celular (<= 640px) ---------- */
+@media (max-width: 640px) {
+  .page {
+    padding: 18px 16px;
+  }
+
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .page-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar__filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .card__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal__footer {
+    flex-direction: column-reverse;
+  }
+
+  .modal__footer .btn {
+    width: 100%;
+  }
+
+  .navbar__title {
+    font-size: 1rem;
+  }
+
+  /* Ocultar columnas menos prioritarias en tablas muy estrechas */
+  .hide-sm {
+    display: none;
+  }
+
+  .alerts {
+    top: auto;
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+  }
+}
+
+/* ---------- Pantallas muy pequeñas (<= 380px) ---------- */
+@media (max-width: 380px) {
+  .stat-card__value {
+    font-size: 1.7rem;
+  }
+
+  .sidebar {
+    width: 80vw;
+  }
+}

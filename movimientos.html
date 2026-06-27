@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Registro y historial de movimientos de inventario StockFlow."
+    />
+    <title>Movimientos · StockFlow</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/movimientos.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <div id="sidebar-mount"></div>
+
+      <div class="main-content">
+        <div id="navbar-mount"></div>
+
+        <main class="page">
+          <div class="page-header">
+            <h1>Gestión de Movimientos</h1>
+            <p>Registra entradas y salidas y consulta el historial</p>
+          </div>
+
+          <div class="movimientos-grid">
+            <!-- Formulario de registro -->
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Registrar movimiento</h3>
+              </div>
+              <div class="card__body">
+                <form id="movimientoForm" novalidate>
+                  <div class="form-group">
+                    <label for="producto">Producto</label>
+                    <select id="producto" class="form-control">
+                      <option value="">Selecciona un producto</option>
+                    </select>
+                    <p class="form-error">Selecciona un producto.</p>
+                  </div>
+
+                  <div class="form-group">
+                    <label>Tipo de movimiento</label>
+                    <div class="type-selector">
+                      <label class="type-option">
+                        <input
+                          type="radio"
+                          name="tipo"
+                          value="entrada"
+                          checked
+                        />
+                        <span class="type-option__box">
+                          <span id="iconEntrada"></span>
+                          <strong>Entrada</strong>
+                          <span>Sumar stock</span>
+                        </span>
+                      </label>
+                      <label class="type-option">
+                        <input type="radio" name="tipo" value="salida" />
+                        <span class="type-option__box">
+                          <span id="iconSalida"></span>
+                          <strong>Salida</strong>
+                          <span>Restar stock</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="cantidad">Cantidad</label>
+                    <input
+                      type="number"
+                      id="cantidad"
+                      class="form-control"
+                      min="1"
+                      placeholder="0"
+                    />
+                    <p class="form-error">Ingresa una cantidad válida.</p>
+                  </div>
+
+                  <button type="submit" class="btn btn--primary btn--block">
+                    Registrar movimiento
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Historial de movimientos -->
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Historial de movimientos</h3>
+                <div class="search">
+                  <input
+                    type="search"
+                    id="searchMov"
+                    placeholder="Buscar producto..."
+                    aria-label="Buscar movimiento"
+                  />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Tipo</th>
+                      <th>Cantidad</th>
+                      <th class="hide-sm">Usuario</th>
+                      <th class="hide-sm">Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody id="movimientosBody">
+                    <!-- Render dinámico desde movimientos.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/movimientos.js"></script>
+  </body>
+</html>

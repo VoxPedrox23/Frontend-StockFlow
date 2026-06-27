@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gestión de productos del sistema de inventario StockFlow."
+    />
+    <title>Productos · StockFlow</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/productos.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <div id="sidebar-mount"></div>
+
+      <div class="main-content">
+        <div id="navbar-mount"></div>
+
+        <main class="page">
+          <div class="page-header">
+            <h1>Gestión de Productos</h1>
+            <p>Administra el catálogo y el inventario de productos</p>
+          </div>
+
+          <!-- Barra de herramientas: buscador, filtro y nuevo producto -->
+          <div class="toolbar">
+            <div class="toolbar__filters">
+              <div class="search">
+                <!-- icono inyectado por JS -->
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Buscar producto..."
+                  aria-label="Buscar producto"
+                />
+              </div>
+              <select
+                class="toolbar__select"
+                id="estadoFilter"
+                aria-label="Filtrar por estado"
+              >
+                <option value="">Todos los estados</option>
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
+              </select>
+            </div>
+            <button class="btn btn--primary" id="btnNuevo">
+              <!-- icono + texto inyectados/estáticos -->
+              <span id="btnNuevoIcon"></span>
+              Nuevo Producto
+            </button>
+          </div>
+
+          <!-- Tabla de productos -->
+          <div class="card">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th class="hide-sm">Descripción</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="productosBody">
+                  <!-- Render dinámico desde productos.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===================== MODAL NUEVO/EDITAR PRODUCTO ===================== -->
+    <div class="modal" id="productoModal" aria-hidden="true">
+      <div class="modal__backdrop"></div>
+      <div
+        class="modal__dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal__header">
+          <h2 class="modal__title" id="modalTitle">Nuevo Producto</h2>
+          <button class="modal__close" data-close aria-label="Cerrar">
+            <span id="modalCloseIcon"></span>
+          </button>
+        </div>
+
+        <form id="productoForm" novalidate>
+          <div class="modal__body">
+            <input type="hidden" id="productoId" />
+
+            <div class="form-group">
+              <label for="nombre">Nombre del producto</label>
+              <input
+                type="text"
+                id="nombre"
+                class="form-control"
+                placeholder="Ej. Teclado Mecánico"
+              />
+              <p class="form-error">El nombre es obligatorio.</p>
+            </div>
+
+            <div class="form-group">
+              <label for="descripcion">Descripción</label>
+              <textarea
+                id="descripcion"
+                class="form-control"
+                placeholder="Breve descripción del producto..."
+              ></textarea>
+              <p class="form-error">La descripción es obligatoria.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="precio">Precio (USD)</label>
+                <input
+                  type="number"
+                  id="precio"
+                  class="form-control"
+                  step="0.01"
+                  min="0"
+                  placeholder="0.00"
+                />
+                <p class="form-error">Ingresa un precio válido.</p>
+              </div>
+              <div class="form-group">
+                <label for="stock">Stock inicial</label>
+                <input
+                  type="number"
+                  id="stock"
+                  class="form-control"
+                  min="0"
+                  placeholder="0"
+                />
+                <p class="form-error">Ingresa un stock válido.</p>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="imagen">Imagen del producto (opcional)</label>
+              <input
+                type="file"
+                id="imagen"
+                class="form-control"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+              />
+              <div class="image-preview" id="imagePreview" title="Haz clic o arrastra una imagen aquí">
+                <div class="image-preview__placeholder" id="imagePlaceholder">
+                  <span id="imageIcon"></span>
+                  <span>Haz clic o arrastra una imagen</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal__footer">
+            <button type="button" class="btn btn--ghost" data-close>
+              Cancelar
+            </button>
+            <button type="submit" class="btn btn--primary" id="btnGuardar">
+              Guardar producto
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/productos.js"></script>
+  </body>
+</html>

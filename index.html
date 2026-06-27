@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sistema de Gestión de Inventario StockFlow." />
+    <title>StockFlow · Sistema de Inventario</title>
+    <!-- Redirección al dashboard como pantalla principal -->
+    <meta http-equiv="refresh" content="0; url=dashboard.html" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="splash">
+      <div class="loader__spinner"></div>
+      <p>Cargando StockFlow…</p>
+      <noscript>
+        <a href="dashboard.html" class="splash__link">Ir al Dashboard</a>
+      </noscript>
+    </div>
+    <script>
+      // Respaldo por si la meta-redirección no se ejecuta.
+      window.location.replace("dashboard.html");
+    </script>
+  </body>
+</html>

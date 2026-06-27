@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Panel de control del sistema de gestión de inventario StockFlow."
+    />
+    <title>Dashboard · StockFlow</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <!-- Sidebar reutilizable (inyectado por app.js) -->
+      <div id="sidebar-mount"></div>
+
+      <div class="main-content">
+        <!-- Navbar reutilizable (inyectado por app.js) -->
+        <div id="navbar-mount"></div>
+
+        <main class="page">
+          <div class="page-header">
+            <h1>Dashboard</h1>
+            <p>Resumen general del estado de tu inventario</p>
+          </div>
+
+          <!-- Tarjetas de estadísticas -->
+          <section class="stats-grid" id="statsGrid" aria-label="Estadísticas">
+            <!-- Render dinámico desde dashboard.js -->
+          </section>
+
+          <!-- Resumen: últimos movimientos + stock bajo -->
+          <section class="dashboard-grid">
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Últimos movimientos</h3>
+                <a href="movimientos.html" class="btn btn--ghost btn--sm">
+                  Ver todos
+                </a>
+              </div>
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Tipo</th>
+                      <th>Cantidad</th>
+                      <th class="hide-sm">Fecha</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentMovs">
+                    <!-- Render dinámico -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card__header">
+                <h3 class="card__title">Stock por producto</h3>
+              </div>
+              <div class="card__body">
+                <div class="summary-list" id="stockList">
+                  <!-- Render dinámico -->
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Scripts: orden de carga importante -->
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/alerts.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dashboard.js"></script>
+  </body>
+</html>
